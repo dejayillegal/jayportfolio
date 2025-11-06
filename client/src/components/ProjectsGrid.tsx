@@ -3,48 +3,53 @@ import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 import cueRoomImg from "@assets/generated_images/The_Cue_Room_dashboard_7e5f7a58.png";
-import dotslashImg from "@assets/generated_images/Dotslash_Records_platform_9fd61057.png";
-import embeddedImg from "@assets/generated_images/Embedded_test_management_1408187a.png";
+import jobFinderImg from "@assets/generated_images/JobFinder_Pro_dashboard_05aa1cc4.png";
+import voidlineImg from "@assets/generated_images/C/No_Voidline_audio_mastering_71a147a3.png";
 
 const projects = [
   {
-    id: "cue-room",
-    title: "The Cue Room (2025)",
-    summary: "AI-driven creative ecosystem for musicians and artists.",
+    id: "thecueroom",
+    title: "thecueRoom",
+    summary: "AI-driven creative ecosystem for musicians and artists with comprehensive dashboard and AI modules.",
     bullets: [
-      "Built a responsive dashboard with advanced UI/UX",
-      "Integrated AI modules: Cover Art, EPK generation, Meme Engine",
-      "Implemented real-time collaboration features for artists",
-      "Optimized performance for handling large media files"
+      "Built responsive dashboard with advanced UI/UX for music creators",
+      "Integrated AI modules: Cover Art generation, EPK creation, Meme Engine",
+      "Implemented trending threads and community features",
+      "Developed comprehensive QA test infrastructure with 20+ test types",
+      "Created real-time collaboration tools for artists"
     ],
-    stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "AI/ML", "WebSockets"],
+    stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "AI/ML", "Next.js", "Playwright"],
     image: cueRoomImg
   },
   {
-    id: "dotslash",
-    title: "Dotslash Records",
-    summary: "Label platform with music player, gig listings, and artist spotlight autoscroll.",
+    id: "jobfinder-pro",
+    title: "JobFinder Pro",
+    summary: "Advanced job finding platform with AI-powered matching, resume parsing, and multi-source job aggregation.",
     bullets: [
-      "Developed modular music player with playlist management",
-      "Integrated Stripe for payment processing",
-      "Created auto-scroll spotlight feature for featured artists",
-      "Built responsive event calendar with gig listings"
+      "Built intelligent job matching with TF-IDF and embeddings algorithms",
+      "Implemented web scraping with Playwright respecting robots.txt",
+      "Created RSS feed aggregation for multiple job sources",
+      "Developed GDPR-compliant resume parsing and storage",
+      "Integrated advanced deduplication with fuzzy matching",
+      "Built CI/CD pipelines for multi-platform deployment"
     ],
-    stack: ["React", "Node.js", "Stripe", "MongoDB", "Express"],
-    image: dotslashImg
+    stack: ["FastAPI", "Python", "React", "PostgreSQL", "Celery", "Playwright", "Docker", "Kubernetes"],
+    image: jobFinderImg
   },
   {
-    id: "embedded",
-    title: "Embedded Test Management",
-    summary: "Enterprise platform for embedded & IoT testing — CI/CD test runner and analytics.",
+    id: "cnovoidline",
+    title: "C/No Voidline",
+    summary: "Professional AI audio mastering console with terminal aesthetic, real-time analysis, and advanced visualizers.",
     bullets: [
-      "Designed automated test runner with centralized logging",
-      "Integrated CI/CD pipeline with Jenkins and GitLab",
-      "Built real-time analytics dashboards with Grafana",
-      "Implemented device fleet management system"
+      "Developed AI-powered audio analysis with real-time LUFS, dBTP, LRA metrics",
+      "Built custom AudioWorklets for advanced stereo and spatial effects",
+      "Created four visualizers: WaveDNA, Stereo Field Radar, Phase Lock Grid, Noise Floor Tracker",
+      "Implemented four terminal themes with dynamic color schemes",
+      "Built preset management system with import/export functionality",
+      "Designed professional export formats for Club, Streaming, Vinyl, Radio"
     ],
-    stack: ["Python", "Docker", "Grafana", "Jenkins", "PostgreSQL", "Redis"],
-    image: embeddedImg
+    stack: ["TypeScript", "Web Audio API", "React", "Canvas API", "AudioWorklet", "GitHub Pages"],
+    image: voidlineImg
   }
 ];
 
