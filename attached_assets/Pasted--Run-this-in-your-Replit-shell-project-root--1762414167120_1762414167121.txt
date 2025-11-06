@@ -1,0 +1,174 @@
+# -------------------------------------
+# Run this in your Replit shell (project root)
+# -------------------------------------
+
+# 1. Update Tailwind theme colors to match Banani "Lime Noir" palette
+cat > tailwind.config.cjs <<'TWC'
+module.exports = {
+  content: ["./index.html","./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        background: '#050509',
+        foreground: '#F6F6F9',
+        primary: '#E1FF00',            // Lime (accent)
+        'primary-foreground': '#000000',
+        secondary: '#9A6BFF',          // Violet highlight
+        'secondary-foreground': '#F6F6F9',
+        accent: '#C392FF',             // Lighter purple glow
+        muted: '#A0A0A5',
+        card: '#0D0D12',
+        border: '#18181E',
+      },
+      fontFamily: {
+        display: ['Poppins','Inter','system-ui','sans-serif'],
+        body: ['Inter','system-ui','sans-serif'],
+      },
+      boxShadow: {
+        neon: '0 0 40px rgba(226,255,0,0.15), 0 0 60px rgba(154,107,255,0.15)',
+      },
+    },
+  },
+  plugins: [],
+};
+TWC
+
+# 2. Overwrite main CSS (src/styles/index.css) to implement the Lime Noir palette
+cat > src/styles/index.css <<'CSS'
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050509;
+  --fg: #F6F6F9;
+  --lime: #E1FF00;
+  --violet: #9A6BFF;
+  --accent: #C392FF;
+  --muted: #A0A0A5;
+}
+
+body {
+  @apply bg-[color:var(--bg)] text-[color:var(--fg)] antialiased;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Hero gradient heading — violet highlight */
+.gradient-heading {
+  background: linear-gradient(90deg, var(--violet) 0%, var(--accent) 50%, var(--lime) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn-lime {
+  background: var(--lime);
+  color: #000;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+.btn-lime:hover {
+  box-shadow: 0 0 25px rgba(225,255,0,0.4);
+}
+
+.btn-outline-dark {
+  border: 1px solid rgba(154,107,255,0.4);
+  color: var(--accent);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+.btn-outline-dark:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* Section backgrounds */
+.panel {
+  background: linear-gradient(180deg, rgba(15,15,20,0.85), rgba(10,10,15,0.95));
+  border: 1px solid rgba(154,107,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(154,107,255,0.05);
+}
+
+/* Neon heading glow */
+.h1 {
+  font-family: Poppins, Inter, sans-serif;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(154,107,255,0.5);
+}
+CSS
+
+# 3. Adjust Hero section (src/components/Hero.tsx or HeroSVGMatch.tsx)
+cat > src/components/Hero.tsx <<'HERO'
+import React from "react";
+import { motion } from "framer-motion";
+
+export default function Hero() {
+  return (
+    <section className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center my-16 px-8">
+      {/* Left Column */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="text-sm text-[color:var(--violet)] mb-3 uppercase tracking-widest">
+          Web Architect • QA Innovator
+        </div>
+        <h1 className="h1 text-5xl md:text-6xl mb-5">
+          Architecting scalable systems that merge{" "}
+          <span className="gradient-heading">automation, intelligence, and design.</span>
+        </h1>
+        <p className="text-[color:var(--muted)] text-lg mb-8">
+          Precision-crafted pipelines, resilient architectures, and humane interfaces.
+          Engineered yet emotional.
+        </p>
+
+        <div className="flex gap-4">
+          <a href="mailto:jmunuswa@gmail.com" className="btn-lime">Contact</a>
+          <a href="/assets/JayakumarM_Portfolio.pdf" className="btn-outline-dark">
+            Download CV
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Right Column: Portrait */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        className="flex justify-center relative"
+      >
+        <div className="rounded-2xl overflow-hidden shadow-neon border border-[rgba(154,107,255,0.2)]">
+          <img
+            src="/images/portrait-800.webp"
+            alt="Jayakumar M"
+            className="object-cover w-[360px] h-[480px]"
+          />
+        </div>
+
+        {/* floating tags */}
+        <div className="absolute right-10 top-6 text-sm bg-[rgba(15,15,20,0.7)] px-3 py-1.5 rounded-full border border-[rgba(154,107,255,0.4)] text-[color:var(--accent)] backdrop-blur">
+          Architecture
+        </div>
+        <div className="absolute left-2 bottom-8 text-sm bg-[rgba(15,15,20,0.7)] px-3 py-1.5 rounded-full border border-[rgba(154,107,255,0.4)] text-[color:var(--accent)]">
+          Automation
+        </div>
+        <div className="absolute right-6 bottom-2 text-sm bg-[rgba(15,15,20,0.7)] px-3 py-1.5 rounded-full border border-[rgba(154,107,255,0.4)] text-[color:var(--accent)]">
+          Quality • Reliability
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+HERO
+
+# 4. Save and run
+echo "✅ Lime Noir theme applied. Run: npm run dev and refresh Replit Preview."
