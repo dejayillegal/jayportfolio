@@ -1,3 +1,5 @@
+import React from "react";
+
 export default React.memo(function Footer() {
   return (
     <footer className="border-t border-neon/10 bg-panel/60 backdrop-blur-xl">

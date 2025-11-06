@@ -1,3 +1,4 @@
+import React from "react";
 import { Link, useLocation } from "wouter";
 
 export default React.memo(function Header() {
