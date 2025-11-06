@@ -8,33 +8,53 @@ export default function Hero() {
       id="about"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-bg"
     >
-      <div className="container mx-auto px-6">
+      {/* Subtle grid background pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,209,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,209,0.03)_1px,transparent_1px)] bg-[size:50px_50px] opacity-20" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          className="grid md:grid-cols-2 gap-12 items-center"
+          className="grid md:grid-cols-2 gap-16 items-center max-w-7xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
           <div>
+            <motion.div
+              className="mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              <span className="text-neon font-mono text-sm tracking-wider uppercase">
+                System Architect • Full-Stack Engineer
+              </span>
+            </motion.div>
+            
             <motion.h1
-              className="text-white text-4xl md:text-5xl font-display mb-6 leading-tight"
+              className="text-white text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-[1.1]"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              Architecting scalable systems that merge
-              <span className="text-neon"> automation</span>,
-              <span className="text-neon"> intelligence</span>, and
-              <span className="text-neon"> design</span>.
+              Jayakumar M
             </motion.h1>
             
             <motion.p
-              className="text-grayText text-lg mb-8 leading-relaxed"
+              className="text-grayText text-xl md:text-2xl mb-8 leading-relaxed font-light"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              Precision-crafted pipelines, resilient architectures, and humane interfaces.
+              Architecting <span className="text-neon font-medium">scalable systems</span> that merge automation, intelligence, and design.
+            </motion.p>
+            
+            <motion.p
+              className="text-grayText/80 text-base mb-10 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+            >
+              Precision-crafted pipelines, resilient architectures, and humane interfaces. 
               Engineered yet emotional.
             </motion.p>
             
@@ -46,14 +66,14 @@ export default function Hero() {
             >
               <a
                 href="#contact"
-                className="bg-lime text-black px-6 py-3 font-medium rounded-md hover:bg-lime/90 transition-all"
+                className="bg-lime text-black px-8 py-3.5 font-semibold rounded-lg hover:bg-lime/90 transition-all shadow-lg hover:shadow-xl hover:scale-105"
               >
-                Contact
+                Get In Touch
               </a>
               <a
                 href="/assets/JayakumarM_CV.pdf"
                 download
-                className="border border-lime text-lime px-6 py-3 font-medium rounded-md hover:bg-lime hover:text-black transition-all"
+                className="bg-panel border-2 border-neon/30 text-neon px-8 py-3.5 font-semibold rounded-lg hover:bg-neon/10 hover:border-neon/60 transition-all backdrop-blur-sm"
               >
                 Download CV
               </a>
@@ -67,13 +87,23 @@ export default function Hero() {
             transition={{ delay: 0.3, duration: 0.6 }}
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-neon/10 blur-3xl rounded-full" />
-              <img
-                src={portraitImg}
-                alt="Jayakumar M"
-                className="relative rounded-xl w-80 shadow-neon border border-neon/20"
-                loading="eager"
-              />
+              {/* Animated glow rings */}
+              <div className="absolute inset-0 bg-neon/20 blur-[80px] rounded-full animate-glow-pulse" />
+              <div className="absolute -inset-4 bg-gradient-to-tr from-neon/20 via-transparent to-lime/20 blur-2xl rounded-full" />
+              
+              {/* Portrait container with glass effect */}
+              <div className="relative bg-panel/40 backdrop-blur-md rounded-2xl p-2 border border-neon/20 shadow-neon-strong">
+                <img
+                  src={portraitImg}
+                  alt="Jayakumar M"
+                  className="relative rounded-xl w-80 md:w-96"
+                  loading="eager"
+                />
+              </div>
+              
+              {/* Corner accents */}
+              <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-neon rounded-tl-lg" />
+              <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-neon rounded-br-lg" />
             </div>
           </motion.div>
         </motion.div>
