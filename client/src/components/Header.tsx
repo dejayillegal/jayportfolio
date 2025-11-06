@@ -1,52 +1,43 @@
-import { Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
+import { Link, useLocation } from "wouter";
 
 export default function Header() {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const [location] = useLocation();
+
+  const navItems = [
+    { label: "About", path: "/#about" },
+    { label: "Projects", path: "/#projects" },
+    { label: "Contact", path: "/#contact" }
+  ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-primary/20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <button
-            onClick={() => scrollToSection("hero")}
-            className="font-display font-bold text-lg tracking-tight text-primary hover-elevate active-elevate-2 px-3 py-2 rounded-md transition-colors"
-            data-testid="link-logo"
-          >
-            JM
-          </button>
-
-          <nav className="hidden md:flex items-center gap-6" role="navigation" aria-label="Main navigation">
-            <button
-              onClick={() => scrollToSection("projects")}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover-elevate px-3 py-2 rounded-md"
-              data-testid="link-projects"
+    <header className="fixed top-0 left-0 right-0 z-50 bg-bg/95 backdrop-blur-sm border-b border-gray-800">
+      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="font-display text-lg text-white tracking-wide">
+          <span className="text-neon font-bold">JM</span>_ <span className="text-grayText">THE HUMAN SYSTEM</span>
+        </div>
+        
+        <nav className="flex gap-8 text-sm">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.path}
+              className={`hover:text-neon transition-colors ${
+                location === item.path ? "text-neon" : "text-grayText"
+              }`}
             >
-              Projects
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover-elevate px-3 py-2 rounded-md"
-              data-testid="link-contact"
-            >
-              Contact
-            </button>
-          </nav>
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-2 border-primary/30 hover:border-primary/50"
-            data-testid="button-download-pdf"
+        <div className="flex gap-4">
+          <a
+            href="#contact"
+            className="px-5 py-2 border border-lime text-lime font-medium rounded-md hover:bg-lime hover:text-black transition-all text-sm"
           >
-            <Download className="w-4 h-4" />
-            <span className="hidden sm:inline">Portfolio PDF</span>
-          </Button>
+            Download CV
+          </a>
         </div>
       </div>
     </header>

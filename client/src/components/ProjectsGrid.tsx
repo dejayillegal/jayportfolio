@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
@@ -60,24 +61,24 @@ export default function ProjectsGrid() {
   };
 
   return (
-    <section id="projects" className="py-20 sm:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-24 bg-bg">
+      <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-16"
         >
-          <h2 className="font-display font-bold text-4xl sm:text-5xl mb-4 text-primary">
-            Featured Projects
+          <h2 className="font-display font-bold text-4xl text-white mb-4">
+            System Topology • Projects
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A selection of recent work showcasing scalable architectures, innovative solutions, and technical excellence.
+          <p className="text-grayText text-lg max-w-3xl">
+            High-impact solutions built with precision-crafted architectures and resilient pipelines.
           </p>
         </motion.div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}

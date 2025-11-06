@@ -1,5 +1,5 @@
+
 import { motion } from "framer-motion";
-import { Card } from "@/components/ui/card";
 import { ArrowUpRight } from "lucide-react";
 import SkillBadge from "./SkillBadge";
 
@@ -19,31 +19,29 @@ export default function ProjectCard({ title, summary, stack, image, onClick }: P
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
+      className="group cursor-pointer"
+      onClick={onClick}
     >
-      <Card
-        className="group overflow-hidden cursor-pointer hover-elevate active-elevate-2 transition-all duration-300 border-primary/20 hover:border-primary/40 hover:shadow-neon"
-        onClick={onClick}
-        data-testid={`card-project-${title.toLowerCase().replace(/\s+/g, "-")}`}
-      >
+      <div className="bg-panel rounded-xl border border-gray-800 overflow-hidden hover:border-neon/40 transition-all duration-300 hover:shadow-neon">
         <div className="relative aspect-video overflow-hidden">
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent opacity-60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/50 to-transparent opacity-80" />
         </div>
 
         <div className="p-6">
           <div className="flex items-start justify-between gap-4 mb-3">
-            <h3 className="font-display font-bold text-xl text-foreground group-hover:text-primary transition-colors">
+            <h3 className="font-display font-bold text-xl text-white group-hover:text-neon transition-colors">
               {title}
             </h3>
-            <ArrowUpRight className="w-5 h-5 text-primary opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+            <ArrowUpRight className="w-5 h-5 text-neon opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
           </div>
 
-          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+          <p className="text-grayText text-sm mb-4 line-clamp-2">
             {summary}
           </p>
 
@@ -53,7 +51,7 @@ export default function ProjectCard({ title, summary, stack, image, onClick }: P
             ))}
           </div>
         </div>
-      </Card>
+      </div>
     </motion.div>
   );
 }

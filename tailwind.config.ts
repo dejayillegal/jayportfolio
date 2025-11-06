@@ -11,12 +11,16 @@ export default {
         sm: ".1875rem",
       },
       colors: {
-        background: "hsl(var(--background) / <alpha-value>)",
-        foreground: "hsl(var(--foreground) / <alpha-value>)",
+        bg: "#03060A",
+        panel: "#0A0F14",
+        neon: "#00FFD1",
+        lime: "#E1FF00",
+        grayText: "#B8C0C3",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
-        neon: "#00ffd1",
-        panel: "#071018",
+        ring: "hsl(var(--ring) / <alpha-value>)",
+        background: "hsl(var(--background) / <alpha-value>)",
+        foreground: "hsl(var(--foreground) / <alpha-value>)",
         card: {
           DEFAULT: "hsl(var(--card) / <alpha-value>)",
           foreground: "hsl(var(--card-foreground) / <alpha-value>)",
@@ -52,7 +56,6 @@ export default {
           foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
           border: "var(--destructive-border)",
         },
-        ring: "hsl(var(--ring) / <alpha-value>)",
         chart: {
           "1": "hsl(var(--chart-1) / <alpha-value>)",
           "2": "hsl(var(--chart-2) / <alpha-value>)",
@@ -90,7 +93,8 @@ export default {
         mono: ["var(--font-mono)"],
       },
       boxShadow: {
-        neon: "0 0 20px rgba(0,255,209,0.15), 0 0 40px rgba(0,255,209,0.08)",
+        panel: "0 0 40px rgba(0,255,209,0.04)",
+        neon: "0 0 20px rgba(0,255,209,0.15)",
         "neon-strong": "0 0 30px rgba(0,255,209,0.25), 0 0 60px rgba(0,255,209,0.15)",
       },
       keyframes: {
