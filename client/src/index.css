@@ -293,11 +293,7 @@
   box-shadow: 0 0 40px rgba(154,107,255,0.05);
 }
 
- * - focused or not (this is not handled with these utilities)
- *
- * Even without handling focused or not, this is six possible combinations that
- * need to be distinguished from eachother visually.
- */
+/* Elevation utilities for hover and active states */
 @layer utilities {
 
   /* Hide ugly search cancel button in Chrome until we can style it properly */
