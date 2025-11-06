@@ -1,0 +1,213 @@
+Project structure (create)
+
+public/
+  images/
+    thecueroom-thumb.webp
+    jobfinderpro-thumb.webp
+    cno-voidline-thumb.webp
+    portrait-800.webp
+  assets/
+    JayakumarM_Portfolio.pdf
+src/
+  components/
+    Header.tsx
+    HeroThree.tsx
+    ProjectCard.tsx
+    ProjectsGrid.tsx
+    ProjectModal.tsx
+    SkillsPanel.tsx
+    ContactCTA.tsx
+    Footer.tsx
+  pages/
+    Home.tsx
+    Projects.tsx
+  constants/
+    data.ts
+  styles/
+    index.css
+  main.tsx
+  vite-env.d.ts
+
+
+src/constants/data.ts — exact schema (copy/paste into file)
+
+export type Project = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  summary: string;
+  bullets: string[];
+  thumbnail: string; // path in /public/images
+  internal: boolean;
+  repo?: string; // optional repo link
+  stack?: string[];
+  year?: number;
+};
+
+export const CONTACT = {
+  name: "Jayakumar M",
+  title: "Web Architect & QA Innovator",
+  tagline: "Architecting scalable systems that merge automation, intelligence, and design.",
+  email: "jmunuswa@gmail.com",
+  phone: "+91-9818967280",
+  linkedin: "https://linkedin.com/in/jmunuswa"
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: "cue-room",
+    title: "The Cue Room",
+    subtitle: "AI Creative Platform (Internal)",
+    summary: "AI-driven creative ecosystem for musicians and artists.",
+    bullets: [
+      "Global news feeds (60+ sources)",
+      "AI Creative Suite: Cover Art, EPK Builder, Meme Creator, Avatar Studio",
+      "Admin Console for content moderation and gig radar"
+    ],
+    thumbnail: "/images/thecueroom-thumb.webp",
+    internal: true,
+    stack: ["React","Typescript","Node","Postgres"],
+    year: 2025
+  },
+  {
+    id: "jobfinder-pro",
+    title: "JobFinder Pro",
+    subtitle: "Recruitment & Matching Platform (Internal)",
+    summary: "AI-first job matching platform focused on India (Bangalore + Remote).",
+    bullets: [
+      "Resume parsing (spaCy), multi-source job aggregation (Adzuna, RSS)",
+      "Explainable TF-IDF scoring and background workers",
+      "Privacy-first, GDPR-configurable data retention"
+    ],
+    thumbnail: "/images/jobfinderpro-thumb.webp",
+    internal: true,
+    stack: ["Next.js","TS","FastAPI","Postgres"],
+    year: 2025
+  },
+  {
+    id: "cno-voidline",
+    title: "C/No Voidline",
+    subtitle: "AI Mastering & Analysis Suite (Internal)",
+    summary: "Real-time AI audio mastering with professional meters and visualizers.",
+    bullets: [
+      "AudioWorklets, WebAudio DSP chain, LUFS/dBTP/LRA telemetry",
+      "WaveDNA visualizer, stereo radar, phase grid",
+      "Preset management (Blackroom Profiles) and offline rendering"
+    ],
+    thumbnail: "/images/cno-voidline-thumb.webp",
+    internal: true,
+    stack: ["React","WebAudio","WebGL"],
+    year: 2025
+  },
+  {
+    id: "gnss-test",
+    title: "Embedded GPS Testing Dashboard",
+    subtitle: "GNSS Validation (Google project) — Internal",
+    summary: "Embedded GNSS/GPS test management and validation dashboard.",
+    bullets: [
+      "Automated integration tests, telemetry dashboard, CI for device validation",
+      "V&V Strategy, telemetry ingestion, failure triage & reporting"
+    ],
+    thumbnail: "/images/gnss-thumb-placeholder.webp",
+    internal: true,
+    repo: "https://github.com/jmunuswa82/GNSSTest",
+    stack: ["Python","Docker","Grafana","Postgres"],
+    year: 2024
+  }
+];
+
+
+NOTE: internal: true is required so the UI can show an “Internal project” badge and remove public links / demo buttons.
+
+src/components/ProjectCard.tsx behaviour (important)
+
+Show thumbnail from project.thumbnail
+
+If project.internal === true, render an “Internal project — not public” ribbon and disable external demo link. Still show stack and case-study modal.
+
+Provide a clear CTA: “Request access” (mailto prefilled) instead of “View demo”.
+
+Hero spec: HeroThree.tsx
+
+Use react-three-fiber but lazy-load bundle via React.lazy + Suspense.
+
+Portrait plane uses /images/portrait-800.webp.
+
+Neon halo ring (rotate slowly) with prefers-reduced-motion fallback to static halo.
+
+Accessibility & SEO
+
+Add OG tags + JSON-LD in index.html (title, description, image: /images/thecueroom-thumb.webp)
+
+Add alt descriptions for thumbnails and portrait
+
+Keyboard navigable cards + aria labels for modals
+
+prefers-reduced-motion support
+
+Thumbnail fix (explicit)
+
+Replace placeholder thumbnails with the attached images named above.
+
+Update ProjectsGrid to load /images/thecueroom-thumb.webp, /images/jobfinderpro-thumb.webp, /images/cno-voidline-thumb.webp for the three cards respectively.
+
+For the right-most project thumbnail previously incorrect, explicitly map to the cno-voidline-thumb.webp file so UI matches design.
+
+GitHub Actions workflow (.github/workflows/deploy.yml)
+
+name: Build and Deploy to GitHub Pages
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node
+        uses: actions/setup-node@v4
+        with: node-version: 18
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          publish_dir: ./dist
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+
+README — include the following callouts (copy into repo README)
+
+Internal projects: The Cue Room, JobFinder Pro, C/No Voidline, and Embedded GPS Testing Dashboard are internal projects — no public demos. Use Request access CTA.
+
+How to replace thumbnails: upload images to /public/images with the exact filenames. Replace gnss-thumb-placeholder.webp with a real GNSS screenshot if available.
+
+How to deploy: npm run deploy or push to main and use GitHub Actions.
+
+Visual & UI/UX Flow guidance (implement in CSS/JS)
+
+Left column: core skills + contact + philosophy (glass card)
+
+Right column: Projects grid (3 up on desktop) — thumbnails use neon border on hover and open modal with case-study slides (architecture diagram, metrics, screenshots)
+
+Project modal: show architecture SVGs + stack badges + “Internal project” ribbon if internal
+
+Footer: lightweight uptime & “JM” watermark
+
+Final QA checklist before first commit:
+
+Upload attached thumbnails with correct filenames (see top)
+
+Replace portrait-800.webp
+
+Run npm run dev and validate accessibility / Lighthouse
+
+Confirm internal badges appear and demo CTA is disabled for internal projects
+
+Commit & push, then check GH Actions run and gh-pages site after publish

@@ -1,0 +1,68 @@
+PROJECT: jay-portfolio-futuristic-v2
+GOAL: Production-ready static portfolio (Dark Futuristic / Neon Cyan). Use attached thumbnails and mark listed projects as internal. Deploy to GitHub Pages via GitHub Actions.
+
+PERSONAL (exact):
+- NAME: Jayakumar M
+- TITLE: Web Architect & QA Innovator
+- TAGLINE: Architecting scalable systems that merge automation, intelligence, and design.
+- EMAIL: jmunuswa@gmail.com
+- PHONE: +91-9818967280
+- LINKEDIN: https://linkedin.com/in/jmunuswa
+
+ATTACHED IMAGES (upload these to /public/images before building):
+- /public/images/thecueroom-thumb.webp   <-- user-provided thumbnail (The Cue Room)
+- /public/images/jobfinderpro-thumb.webp  <-- user-provided thumbnail (JobFinder Pro)
+- /public/images/cno-voidline-thumb.webp  <-- user-provided thumbnail (C/No Voidline)
+- /public/images/portrait-800.webp        <-- your portrait sized for hero
+- optional project screenshots: /public/images/*
+
+IMPORTANT: make sure you upload the exact filenames above to /public/images.
+
+STACK (static-only):
+- Vite + React + TypeScript
+- Tailwind CSS (custom dark-futuristic theme)
+- Framer Motion (micro-interactions)
+- @react-three/fiber + drei (WebGL hero halo)
+- SVGR (inline SVG icons)
+- vite-plugin-sitemap (generate sitemap)
+- gh-pages or peaceiris/actions-gh-pages for deployment
+
+BOOTSTRAP (run in Replit shell):
+1) create
+  npm create vite@latest jay-portfolio-futuristic-v2 -- --template react-ts
+  cd jay-portfolio-futuristic-v2
+
+2) install deps
+  npm install
+  npm install -D tailwindcss postcss autoprefixer vite-plugin-sitemap
+  npx tailwindcss init -p
+  npm i framer-motion three @react-three/fiber @react-three/drei
+  npm i -D @svgr/webpack
+  npm i gh-pages
+
+3) package.json scripts (replace)
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "deploy": "npm run build && npx gh-pages -d dist"
+  }
+
+4) tailwind.config.cjs — add neon palette (copy/paste)
+```js
+module.exports = {
+  content: ["./index.html","./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        neon: "#00ffd1",
+        bg: "#03060A",
+        panel: "#071018",
+        accent: "#00ffd1"
+      },
+      boxShadow: { neon: "0 6px 30px rgba(0,255,209,0.08)" },
+      fontFamily: { display: ["Poppins", "Inter", "sans-serif"] }
+    }
+  },
+  plugins: []
+};
