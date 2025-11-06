@@ -2,9 +2,6 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
-import cueRoomImg from "@assets/generated_images/The_Cue_Room_dashboard_7e5f7a58.png";
-import jobFinderImg from "@assets/generated_images/JobFinder_Pro_dashboard_05aa1cc4.png";
-import voidlineImg from "@assets/generated_images/C/No_Voidline_audio_mastering_71a147a3.png";
 
 const projects = [
   {
@@ -19,7 +16,7 @@ const projects = [
       "Created real-time collaboration tools for artists"
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "AI/ML", "Next.js", "Playwright"],
-    image: cueRoomImg
+    image: "/images/thecueroom-thumb.png"
   },
   {
     id: "jobfinder-pro",
@@ -34,7 +31,7 @@ const projects = [
       "Built CI/CD pipelines for multi-platform deployment"
     ],
     stack: ["FastAPI", "Python", "React", "PostgreSQL", "Celery", "Playwright", "Docker", "Kubernetes"],
-    image: jobFinderImg
+    image: "/images/jobfinderpro-thumb.png"
   },
   {
     id: "cnovoidline",
@@ -49,7 +46,7 @@ const projects = [
       "Designed professional export formats for Club, Streaming, Vinyl, Radio"
     ],
     stack: ["TypeScript", "Web Audio API", "React", "Canvas API", "AudioWorklet", "GitHub Pages"],
-    image: voidlineImg
+    image: "/images/cno-voidline-thumb.png"
   }
 ];
 
