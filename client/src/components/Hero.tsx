@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import portraitImg from "/images/portrait-800.jpg";
 
-export default function Hero() {
+export default React.memo(function Hero() {
   return (
     <section
       id="about"
@@ -109,4 +109,4 @@ export default function Hero() {
       </div>
     </section>
   );
-}
+});

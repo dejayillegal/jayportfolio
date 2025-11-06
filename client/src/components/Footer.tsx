@@ -1,4 +1,4 @@
-export default function Footer() {
+export default React.memo(function Footer() {
   return (
     <footer className="border-t border-neon/10 bg-panel/60 backdrop-blur-xl">
       <div className="container mx-auto px-6 py-10">
@@ -33,4 +33,4 @@ export default function Footer() {
       </div>
     </footer>
   );
-}
+});

@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SkillBadge from "./SkillBadge";
+import React from 'react';
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -15,8 +16,20 @@ interface ProjectModalProps {
   } | null;
 }
 
-export default function ProjectModal({ isOpen, onClose, project }: ProjectModalProps) {
+export default React.memo(function ProjectModal({ isOpen, onClose, project }: ProjectModalProps) {
   if (!project) return null;
+
+  React.useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEscape);
+
+    // Cleanup event listener to prevent memory leaks
+    return () => {
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [onClose]);
 
   return (
     <AnimatePresence>
@@ -103,4 +116,4 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
       )}
     </AnimatePresence>
   );
-}
+});

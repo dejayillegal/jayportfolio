@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import SkillBadge from "./SkillBadge";
+import React from "react";
 
 interface ProjectCardProps {
   id: string;
@@ -11,7 +12,7 @@ interface ProjectCardProps {
   onClick: () => void;
 }
 
-export default function ProjectCard({ title, summary, stack, image, onClick }: ProjectCardProps) {
+export default React.memo(function ProjectCard({ title, summary, stack, image, onClick }: ProjectCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -66,4 +67,4 @@ export default function ProjectCard({ title, summary, stack, image, onClick }: P
       </div>
     </motion.div>
   );
-}
+});

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Phone, Linkedin, Github } from "lucide-react";
 
-export default function ContactSection() {
+export default React.memo(function ContactSection() {
   return (
     <section id="contact" className="py-32 bg-bg relative overflow-hidden">
       {/* Background pattern */}
@@ -108,4 +108,4 @@ export default function ContactSection() {
       </div>
     </section>
   );
-}
+});

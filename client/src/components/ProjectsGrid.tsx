@@ -1,10 +1,19 @@
-
 import { motion } from "framer-motion";
-import { useState } from "react";
+import React, { useState, useCallback } from "react"; // Import React and useCallback
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 
-const projects = [
+// Define the type for a project
+type Project = {
+  id: string;
+  title: string;
+  summary: string;
+  bullets: string[];
+  stack: string[];
+  image: string;
+};
+
+const projects: Project[] = [
   {
     id: "thecueroom",
     title: "thecueRoom",
@@ -51,14 +60,22 @@ const projects = [
   }
 ];
 
-export default function ProjectsGrid() {
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+// Use React.memo for functional component optimization
+const ProjectsGrid = React.memo(function ProjectsGrid() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
 
-  const handleProjectClick = (project: typeof projects[0]) => {
+  // Memoize the handleProjectClick function
+  const handleProjectClick = useCallback((project: Project) => {
     setSelectedProject(project);
-    setIsModalOpen(true);
-  };
+    setIsModalOpen(true); // Open the modal when a project is clicked
+  }, []);
+
+  // Memoize the handleCloseModal function
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null);
+    setIsModalOpen(false); // Close the modal and reset selectedProject
+  }, []);
 
   return (
     <section id="projects" className="py-24 bg-bg">
@@ -82,18 +99,22 @@ export default function ProjectsGrid() {
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
-              {...project}
+              // Pass the project object and the memoized handler
+              project={project}
               onClick={() => handleProjectClick(project)}
             />
           ))}
         </div>
       </div>
 
+      {/* Pass the selectedProject and memoized handler to ProjectModal */}
       <ProjectModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleCloseModal}
         project={selectedProject}
       />
     </section>
   );
-}
+});
+
+export default ProjectsGrid;

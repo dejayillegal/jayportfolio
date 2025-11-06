@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 
-export default function Header() {
+export default React.memo(function Header() {
   const [location] = useLocation();
 
   const navItems = [
@@ -47,4 +47,4 @@ export default function Header() {
       </div>
     </header>
   );
-}
+});
