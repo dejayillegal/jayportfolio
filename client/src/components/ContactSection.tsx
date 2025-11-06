@@ -6,10 +6,10 @@ export default function ContactSection() {
     <section id="contact" className="py-32 bg-bg relative overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,209,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,209,0.02)_1px,transparent_1px)] bg-[size:50px_50px] opacity-30" />
-      
+
       {/* Glow effect */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-neon/5 blur-[120px] rounded-full" />
-      
+
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -29,7 +29,7 @@ export default function ContactSection() {
               Let's Connect
             </span>
           </motion.div>
-          
+
           <h2 className="font-display font-bold text-5xl md:text-6xl text-white mb-6">
             Initialize Connection
           </h2>
@@ -92,9 +92,9 @@ export default function ContactSection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="#contact"
-              className="bg-lime text-black px-10 py-4 font-bold rounded-xl hover:bg-lime/90 transition-all shadow-xl hover:shadow-2xl hover:scale-105 text-lg"
+              className="inline-block btn-lime hover:scale-105"
             >
-              Start Conversation
+              Get In Touch
             </a>
             <a
               href="/assets/JayakumarM_CV.pdf"

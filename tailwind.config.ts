@@ -11,11 +11,14 @@ export default {
         sm: ".1875rem",
       },
       colors: {
-        bg: "#03060A",
-        panel: "#0A0F14",
-        neon: "#00FFD1",
+        bg: "#050509",
+        panel: "#0D0D12",
+        neon: "#E1FF00",
         lime: "#E1FF00",
-        grayText: "#B8C0C3",
+        violet: "#9A6BFF",
+        accent: "#C392FF",
+        grayText: "#A0A0A5",
+        foregroundText: "#F6F6F9",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",
@@ -93,9 +96,9 @@ export default {
         mono: ["var(--font-mono)"],
       },
       boxShadow: {
-        panel: "0 0 40px rgba(0,255,209,0.04)",
-        neon: "0 0 20px rgba(0,255,209,0.15)",
-        "neon-strong": "0 0 30px rgba(0,255,209,0.25), 0 0 60px rgba(0,255,209,0.15)",
+        panel: "0 0 40px rgba(154,107,255,0.05)",
+        neon: "0 0 40px rgba(226,255,0,0.15), 0 0 60px rgba(154,107,255,0.15)",
+        "neon-strong": "0 0 30px rgba(226,255,0,0.25), 0 0 60px rgba(154,107,255,0.2)",
       },
       keyframes: {
         "accordion-down": {

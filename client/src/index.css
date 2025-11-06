@@ -2,27 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* DARK FUTURISTIC MODE - Default */
+/* LIME NOIR MODE - Default */
 :root {
-  --button-outline: rgba(0,255,209, .15);
-  --badge-outline: rgba(0,255,209, .08);
+  --button-outline: rgba(154,107,255, .15);
+  --badge-outline: rgba(154,107,255, .08);
 
   --opaque-button-border-intensity: 12;
 
-  --elevate-1: rgba(0,255,209, .04);
-  --elevate-2: rgba(0,255,209, .09);
+  --elevate-1: rgba(154,107,255, .04);
+  --elevate-2: rgba(154,107,255, .09);
 
-  --background: 210 100% 2%;
+  --background: 252 67% 3%;
 
   --foreground: 180 10% 90%;
 
   --border: 180 30% 8%;
 
-  --card: 215 60% 4%;
+  --card: 252 40% 6%;
 
-  --card-foreground: 180 10% 90%;
+  --card-foreground: 240 10% 96%;
 
-  --card-border: 180 40% 6%;
+  --card-border: 252 35% 10%;
 
   --sidebar: 215 50% 5%;
 
@@ -46,9 +46,9 @@
 
   --popover-border: 180 40% 8%;
 
-  --primary: 180 100% 41%;
+  --primary: 66 100% 50%;
 
-  --primary-foreground: 180 5% 98%;
+  --primary-foreground: 252 100% 5%;
 
   --secondary: 215 40% 10%;
 
@@ -247,6 +247,52 @@
  * Elevation systems have to handle many states.
  * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
  * - toggled or not
+
+
+/* Lime Noir Theme Utilities */
+.gradient-heading {
+  background: linear-gradient(90deg, #9A6BFF 0%, #C392FF 50%, #E1FF00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.btn-lime {
+  background: #E1FF00;
+  color: #000;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  transition: all 0.25s ease;
+}
+
+.btn-lime:hover {
+  box-shadow: 0 0 25px rgba(225,255,0,0.4);
+  transform: translateY(-1px);
+}
+
+.btn-outline-violet {
+  border: 1px solid rgba(154,107,255,0.4);
+  color: #C392FF;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.btn-outline-violet:hover {
+  border-color: #E1FF00;
+  color: #E1FF00;
+}
+
+.panel-lime-noir {
+  background: linear-gradient(180deg, rgba(15,15,20,0.85), rgba(10,10,15,0.95));
+  border: 1px solid rgba(154,107,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 0.875rem;
+  box-shadow: 0 0 40px rgba(154,107,255,0.05);
+}
+
  * - focused or not (this is not handled with these utilities)
  *
  * Even without handling focused or not, this is six possible combinations that
