@@ -1,0 +1,282 @@
+PROJECT NAME: jay-portfolio-futuristic
+PURPOSE: Build a production-ready **static** portfolio site (Dark Futuristic, Neon Cyan) for Jayakumar M — deploy automatically to GitHub Pages using GitHub Actions. Deliver a visually striking hero with WebGL halo around portrait, advanced micro-interactions, accessible semantics, and Lighthouse-friendly performance (>90 target).
+
+PERSONAL DATA (use exactly):
+- NAME: Jayakumar M
+- TITLE: Web Architect & QA Innovator
+- TAGLINE: Architecting scalable systems that merge automation, intelligence, and design.
+- EMAIL: jmunuswa@gmail.com
+- PHONE: +91-9818967280
+- LINKEDIN: https://linkedin.com/in/jmunuswa
+
+PRIMARY GOALS:
+1. Static-only (no Node server). All dynamic behavior is client-side. Optional commented Formspree support for contact.
+2. Ultra-modern hero: three.js / react-three-fiber neon halo behind portrait, subtle parallax, and prefer-reduced-motion support.
+3. Smooth micro-animations using Framer Motion, but disable or simplify for reduced-motion preferences.
+4. Glassmorphism panels, neon-cyan accent (#00ffd1), and consistent typography (Inter/Poppins).
+5. Project pages with case-study overlays, architecture diagrams (SVG), and tech badges. Each project must include: description, responsibilities, stack, key metrics/outcomes.
+6. Sitemap + robots + OG meta + JSON-LD. PDF download button for portfolio.
+7. Image optimization: multiple sizes and srcset. Serve WebP if available.
+8. Automated CI/CD: GitHub Actions builds & publishes to gh-pages branch. README must include manual deploy and troubleshooting steps.
+9. Accessibility: keyboard support, semantic HTML, alt text for all images, meaningful link text.
+10. Performance: lazy-load heavy assets (hero three.js optional initial load), optimize fonts (font-display: swap), minify critical CSS, and inline critical hero CSS if necessary.
+
+RECOMMENDED STACK:
+- Node 18+
+- Vite (React + TypeScript)
+- Tailwind CSS (custom theme)
+- Framer Motion
+- @react-three/fiber + drei for hero visuals
+- SVGR for inline SVGs
+- simple-icons or feather icons
+- GitHub Actions + peaceiris/actions-gh-pages
+
+BOOTSTRAP STEPS (run in Replit shell):
+
+1) Create project
+> `npm create vite@latest jay-portfolio-futuristic -- --template react-ts`
+> `cd jay-portfolio-futuristic`
+
+2) Install deps
+> `npm install`
+> `npm install -D tailwindcss postcss autoprefixer`
+> `npx tailwindcss init -p`
+> `npm i framer-motion three @react-three/fiber @react-three/drei`
+> `npm i gh-pages @svgr/webpack`
+> `npm i -D vite-plugin-svgr vite-plugin-sitemap`
+
+3) Update package.json scripts (replace existing scripts):
+```json
+"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview --port 4173",
+  "start": "vite",
+  "deploy": "npm run build && npx gh-pages -d dist"
+}
+Tailwind config (tailwind.config.cjs) — theme for dark futuristic:
+
+js
+Copy code
+module.exports = {
+  content: ["./index.html","./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        neon: "#00ffd1",
+        bg: "#03060A",
+        panel: "#071018",
+        accent: "#00ffd1"
+      },
+      boxShadow: {
+        neon: "0 6px 30px rgba(0,255,209,0.08), 0 0 12px rgba(0,255,209,0.06)"
+      },
+      fontFamily: {
+        display: ["Poppins", "Inter", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "sans-serif"]
+      }
+    }
+  },
+  plugins: []
+};
+Global CSS (src/styles/index.css):
+
+css
+Copy code
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{ --neon: #00ffd1; --bg: #03060A; }
+body { @apply bg-bg text-slate-100 antialiased; -webkit-font-smoothing:antialiased; }
+.panel { background: rgba(255,255,255,0.02); backdrop-filter: blur(8px); border-radius: 12px; border: 1px solid rgba(0,255,209,0.06); }
+.neon { color: var(--neon); text-shadow: 0 2px 12px rgba(0,255,209,0.06); }
+a:focus { outline: 2px solid rgba(0,255,209,0.12); outline-offset: 2px; }
+Project structure (create these files & folders):
+
+css
+Copy code
+src/
+  components/
+    Header.tsx
+    HeroThree.tsx
+    SkillsCard.tsx
+    ProjectsGrid.tsx
+    ProjectModal.tsx
+    ContactCTA.tsx
+    Footer.tsx
+    Icon.tsx
+  pages/
+    Home.tsx
+    Projects.tsx
+    About.tsx
+  constants/
+    data.ts
+  utils/
+    sitemap.ts
+    image.ts
+  main.tsx
+  index.css
+public/
+  images/
+    portrait-400.jpg
+    portrait-800.jpg
+    hero-bg.webp
+  assets/
+    JayakumarM_Portfolio.pdf
+src/constants/data.ts — use exact content:
+
+ts
+Copy code
+export const CONTACT = {
+  name: "Jayakumar M",
+  title: "Web Architect & QA Innovator",
+  tagline: "Architecting scalable systems that merge automation, intelligence, and design.",
+  email: "jmunuswa@gmail.com",
+  phone: "+91-9818967280",
+  linkedin: "https://linkedin.com/in/jmunuswa"
+};
+
+export const PROJECTS = [
+  {
+    id: "cue-room",
+    title: "The Cue Room (2025)",
+    summary: "AI-driven creative ecosystem for musicians and artists.",
+    bullets: [
+      "Built a responsive dashboard with advanced UI/UX",
+      "Integrated AI modules: Cover Art, EPK generation, Meme Engine",
+      "Stack: React, TypeScript, Node.js, PostgreSQL"
+    ],
+    images: ["/images/cue-1.webp"]
+  },
+  {
+    id: "dotslash",
+    title: "Dotslash Records",
+    summary: "Label platform with music player, gig listings, and artist spotlight autoscroll.",
+    bullets: [
+      "Modular music player and media hosting",
+      "Stripe integration for payments",
+      "Auto-scroll spotlight for featured artists"
+    ],
+    images: ["/images/dotslash-1.webp"]
+  },
+  {
+    id: "embedded",
+    title: "Embedded Test Management",
+    summary: "Enterprise platform for embedded & IoT testing — CI/CD test runner and analytics.",
+    bullets: [
+      "Automated test runner, centralized logging",
+      "CI/CD pipeline integration and dashboards",
+      "Stack: Python, Docker, Grafana"
+    ],
+    images: ["/images/embedded-1.webp"]
+  }
+];
+Hero spec (src/components/HeroThree.tsx) — high-level instructions:
+
+Use @react-three/fiber to render a subtle rotating neon ring behind a textured plane with your portrait.
+
+Portrait as plane texture (use TextureLoader or <meshBasicMaterial map={texture} />) with vignette.
+
+Respect prefers-reduced-motion — if set, show a static halo image fallback.
+
+Performance: lazy-load three.js bundle with React.lazy + Suspense.
+
+Accessibility & SEO:
+
+Add <meta> tags and Open Graph in index.html. Example:
+
+html
+Copy code
+<meta property="og:title" content="Jayakumar M — Web Architect & QA Innovator" />
+<meta property="og:description" content="Architecting scalable systems that merge automation, intelligence, and design." />
+<meta name="robots" content="index, follow" />
+<link rel="manifest" href="/site.webmanifest" />
+Add aria-labels for nav and landmark roles.
+
+GitHub Actions (create .github/workflows/deploy.yml):
+
+yaml
+Copy code
+name: Build and Deploy to GitHub Pages
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+Lighthouse & Perf checklist:
+
+Use loading="lazy" for non-critical images.
+
+Use responsive srcset & WebP fallbacks.
+
+Preconnect to fonts and set font-display: swap.
+
+Inline critical above-the-fold CSS for hero if Lighthouse flags FCP.
+
+README + Docs:
+
+Add exact commands for local dev (npm install && npm run dev), build (npm run build) and manual deploy (npm run deploy).
+
+Add troubleshooting: if GH Pages shows 404, re-check Pages settings and set branch to gh-pages.
+
+Design & motion guidelines (copy for designer devs to implement):
+
+Palette: bg #03060A, panels #071018, neon #00ffd1, accent glows.
+
+Typography: Name big uppercase, tight tracking. Use Poppins for headings, Inter for body.
+
+Cards: glass panel with neon border and inner glow; hover = stronger neon shadow + 3px translateY(-6px).
+
+Project visual: clickable node graph (SVG) showing tech stack; reveal modal with architecture diagram (SVG) and code snippets (collapsible).
+
+CTA: primary neon button Contact / Download PDF with hover ripple.
+
+Final deliverables in repo:
+
+Fully scaffolded Vite React TS app with the above structure.
+
+Working hero (three.js) + fallback image.
+
+Projects page with modal overlays and sample content from constants.
+
+.github/workflows/deploy.yml to publish to gh-pages.
+
+README with exact deploy instructions.
+
+/public/assets/JayakumarM_Portfolio.pdf placeholder and link in header.
+
+IMPLEMENTATION NOTES FOR REPLIT:
+
+Use Replit’s multi-file editor to paste files.
+
+Enable Git integration and push to GitHub main.
+
+Create repository secrets if using a custom domain.
+
+On first push, GitHub Actions will run and publish to gh-pages branch; set Pages settings to serve from gh-pages branch root.
+
+EXTRA (optional but recommended):
+
+Add analytics (privacy-first) like Plausible or simple serverless ping for contact CTA.
+
+Add a small performance section that shows Lighthouse scores after first deployment.
