@@ -1,0 +1,220 @@
+# -----------------------------
+# 🔮 PROJECT NAME
+# jay-portfolio-futurist-2025
+# -----------------------------
+# DESIGN GOAL:
+# Transform the existing portfolio into the HUMAN SYSTEM aesthetic:
+# - Modular dark-futuristic UI
+# - Minimal typography hierarchy (Poppins/Inter)
+# - Glass panels, neon cyan glow, lime call-to-action accents
+# - Pages: Home (Overview), About, Architecture, Projects, Contact
+# - Flow: Scroll or route transitions using Framer Motion
+# - Download Modal for CV + Architecture Blueprint
+# -----------------------------
+
+# 1️⃣ START PROJECT
+npm create vite@latest jay-portfolio-futurist-2025 -- --template react-ts
+cd jay-portfolio-futurist-2025
+
+# 2️⃣ INSTALL DEPENDENCIES
+npm install tailwindcss postcss autoprefixer framer-motion three @react-three/fiber @react-three/drei react-router-dom clsx
+npx tailwindcss init -p
+
+# 3️⃣ CONFIGURE TAILWIND THEME (tailwind.config.cjs)
+module.exports = {
+  content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        bg: "#03060A",
+        panel: "#0A0F14",
+        neon: "#00FFD1",
+        lime: "#E1FF00",
+        grayText: "#B8C0C3"
+      },
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Poppins", "Inter", "sans-serif"]
+      },
+      boxShadow: {
+        panel: "0 0 40px rgba(0,255,209,0.04)",
+        neon: "0 0 20px rgba(0,255,209,0.15)"
+      }
+    }
+  },
+  plugins: [],
+};
+
+# 4️⃣ SETUP PAGES
+mkdir -p src/pages src/components src/constants src/hooks src/layouts src/styles
+
+# 5️⃣ ROUTES: src/main.tsx
+# Replaces main entry to include routing
+cat <<'EOF' > src/main.tsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./styles/index.css";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Architecture from "./pages/Architecture";
+import Contact from "./pages/Contact";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/projects" element={<Projects />} />
+      <Route path="/architecture" element={<Architecture />} />
+      <Route path="/contact" element={<Contact />} />
+    </Routes>
+  </BrowserRouter>
+);
+EOF
+
+# 6️⃣ COMPONENT: src/layouts/BaseLayout.tsx
+cat <<'EOF' > src/layouts/BaseLayout.tsx
+import { Link, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
+
+export default function BaseLayout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <motion.main
+      className="min-h-screen bg-bg text-grayText font-sans"
+      key={pathname}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.4 }}
+    >
+      <header className="flex justify-between items-center px-10 py-6 border-b border-gray-800">
+        <div className="font-display text-lg text-white tracking-wide">
+          <span className="text-neon font-bold">JM</span>_ <span className="text-grayText">THE HUMAN SYSTEM</span>
+        </div>
+        <nav className="flex gap-8 text-sm">
+          {["About", "Skills", "Projects", "Architecture", "Contact"].map((item) => (
+            <Link key={item} to={`/${item.toLowerCase()}`} className="hover:text-neon">
+              {item}
+            </Link>
+          ))}
+        </nav>
+      </header>
+      <div className="p-10">{children}</div>
+      <footer className="border-t border-gray-800 text-xs text-grayText px-10 py-6 flex justify-between">
+        <span>© 2025 Jayakumar M — All rights reserved.</span>
+        <span>Running — <span className="text-neon">100% Integrity</span></span>
+      </footer>
+    </motion.main>
+  );
+}
+EOF
+
+# 7️⃣ HOME PAGE: src/pages/Home.tsx
+cat <<'EOF' > src/pages/Home.tsx
+import { motion } from "framer-motion";
+import BaseLayout from "../layouts/BaseLayout";
+
+export default function Home() {
+  return (
+    <BaseLayout>
+      <motion.section
+        className="grid md:grid-cols-2 gap-12 items-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <div>
+          <h1 className="text-white text-4xl md:text-5xl font-display mb-4">
+            Architecting scalable systems that merge
+            <span className="text-neon"> automation</span>,
+            <span className="text-neon"> intelligence</span>, and
+            <span className="text-neon"> design</span>.
+          </h1>
+          <p className="text-grayText mb-6">
+            Precision-crafted pipelines, resilient architectures, and humane interfaces.
+            Engineered yet emotional.
+          </p>
+          <div className="flex gap-4">
+            <button className="bg-lime text-black px-6 py-2 font-medium rounded-md">Contact</button>
+            <button className="border border-lime text-lime px-6 py-2 font-medium rounded-md hover:bg-lime hover:text-black transition">
+              Download CV
+            </button>
+          </div>
+        </div>
+        <div className="relative flex justify-center">
+          <img src="/images/portrait-800.webp" alt="Jayakumar M" className="rounded-xl w-80 shadow-neon" />
+        </div>
+      </motion.section>
+    </BaseLayout>
+  );
+}
+EOF
+
+# 8️⃣ PROJECT PAGE — reuse current project data (src/constants/data.ts)
+# Include TheCueRoom, JobFinder Pro, C/No Voidline, GNSS Dashboard.
+
+# 9️⃣ ARCHITECTURE PAGE: src/pages/Architecture.tsx
+cat <<'EOF' > src/pages/Architecture.tsx
+import BaseLayout from "../layouts/BaseLayout";
+export default function Architecture() {
+  return (
+    <BaseLayout>
+      <section className="text-white mb-10">
+        <h2 className="text-3xl font-display mb-3">
+          System Topology • Data Flow • Reliability Surfaces
+        </h2>
+        <p className="text-grayText">
+          High-level blueprint of gateways, services, and observability powering resilient delivery.
+        </p>
+        <div className="mt-6 grid md:grid-cols-3 gap-6">
+          <div className="bg-panel p-6 rounded-xl border border-gray-800">
+            <h3 className="text-neon mb-2">Deploy</h3>
+            <p>CI/CD pipelines, ArgoCD, GitHub Actions</p>
+          </div>
+          <div className="bg-panel p-6 rounded-xl border border-gray-800">
+            <h3 className="text-neon mb-2">Observe</h3>
+            <p>Telemetry, OpenTelemetry, Tempo, Loki</p>
+          </div>
+          <div className="bg-panel p-6 rounded-xl border border-gray-800">
+            <h3 className="text-neon mb-2">Guard</h3>
+            <p>Security, OIDC + mTLS Policies</p>
+          </div>
+        </div>
+      </section>
+    </BaseLayout>
+  );
+}
+EOF
+
+# 10️⃣ DOWNLOAD MODAL: src/components/DownloadModal.tsx
+cat <<'EOF' > src/components/DownloadModal.tsx
+import { motion } from "framer-motion";
+export default function DownloadModal({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void; }) {
+  if (!open) return null;
+  return (
+    <motion.div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="bg-panel border border-gray-800 rounded-xl p-8 w-[420px] text-white shadow-neon">
+        <h3 className="text-xl font-display mb-2">Download Architecture Blueprint</h3>
+        <p className="text-grayText text-sm mb-4">
+          Export diagrams optimized for dark mode backgrounds with neon cyan accents.
+        </p>
+        <div className="flex gap-3 justify-end">
+          <button onClick={() => setOpen(false)} className="px-5 py-2 border border-gray-700 rounded-md">Cancel</button>
+          <a href="/assets/JayakumarM_Portfolio.pdf" download className="px-5 py-2 bg-lime text-black font-medium rounded-md">
+            Download
+          </a>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+EOF
+
+# 11️⃣ DEPLOY TO GITHUB PAGES
+npm run build
+npm i gh-pages
+npm run deploy
