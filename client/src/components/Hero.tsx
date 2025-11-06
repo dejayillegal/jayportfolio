@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import portraitImg from "@assets/portrait-800.jpg";
+import portraitImg from "/images/portrait-800.jpg";
 
 export default function Hero() {
   return (
